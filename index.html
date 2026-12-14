@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040604">
+<title data-en="TikBosh · Your TikTok LIVE controls your games">TikBosh · Tu LIVE de TikTok controla tus juegos</title>
+<meta name="description" content="TikBosh es la app para PC que conecta tu LIVE de TikTok con tus juegos: cada regalo, like, follow y comentario hace pasar algo en pantalla. Descárgala gratis para Windows.">
+<meta property="og:title" content="TikBosh · Tu LIVE de TikTok controla tus juegos">
+<meta property="og:description" content="Cada regalo, like y follow de tu LIVE hace pasar algo en tu juego. Descarga TikBosh para Windows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icono-256.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icono-256.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="sitio.js" defer></script>
+</head>
+<body>
+
+<!-- ============================================================ barra de arriba -->
+<header class="barra">
+  <div class="ancho barra-dentro">
+    <a class="marca" href="#inicio" aria-label="TikBosh"><img src="favicon.png" alt=""><span>TikBosh</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#como" data-en="How it works">Cómo funciona</a>
+      <a href="#juegos" data-en="Games">Juegos</a>
+      <a href="#instalar" data-en="Install">Instalar</a>
+      <a href="#preguntas" data-en="FAQ">Preguntas</a>
+    </nav>
+    <div class="barra-der">
+      <button class="idioma" id="idioma" type="button" title="English / Español">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9M12 3c-2.6 2.6-4 5.6-4 9s1.4 6.4 4 9"/></svg>
+        <span id="idioma-texto">EN</span>
+      </button>
+      <a class="boton boton-chico js-descargar" href="#instalar" data-en="Download">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ============================================================ portada -->
+<section class="portada">
+  <div class="ancho portada-dentro">
+    <div class="portada-texto">
+      <img class="logo" src="logo.webp" alt="TikBosh" width="994" height="487">
+      <h1 data-en="Your TikTok LIVE <span>controls your games</span>">Tu LIVE de TikTok <span>controla tus juegos</span></h1>
+      <p class="bajada" data-en="Every <b>gift</b>, <b>like</b>, <b>follow</b> and <b>comment</b> from your viewers makes something happen on screen. Install TikBosh on your PC, connect your LIVE and let your audience play.">
+        Cada <b>regalo</b>, <b>like</b>, <b>follow</b> y <b>comentario</b> de tus espectadores hace pasar algo en pantalla.
+        Instala TikBosh en tu PC, conecta tu LIVE y deja que tu público juegue.</p>
+      <div class="descarga">
+        <a class="boton boton-grande js-descargar" id="descargar" href="#instalar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          <span><b class="js-descargar-texto" data-en="Download for Windows">Descargar para Windows</b><small class="js-descargar-detalle" data-en="Free · Windows 10 and 11">Gratis · Windows 10 y 11</small></span>
+        </a>
+        <p class="nota-movil" id="nota-movil" hidden data-en="TikBosh is a PC app for Windows. Open this page on your computer to download it.">TikBosh es una app para PC con Windows. Abre esta página en tu computador para descargarla.</p>
+      </div>
+    </div>
+
+    <!-- maqueta: así se ven los activadores en TikBosh -->
+    <div class="maqueta" aria-hidden="true">
+      <div class="maqueta-cabeza">
+        <span class="punto"></span><span class="punto"></span><span class="punto"></span>
+        <b data-en="Triggers">Activadores</b>
+        <span class="en-vivo">● LIVE</span>
+      </div>
+      <div class="activador">
+        <span class="icono">🌹</span>
+        <div><b data-en="Rose">Rosa</b><small data-en="Gift">Regalo</small></div>
+        <span class="flecha">→</span>
+        <span class="accion" data-en="💥 TNT rain">💥 Lluvia de TNT</span>
+      </div>
+      <div class="activador">
+        <span class="icono">❤️</span>
+        <div><b data-en="100 likes">100 likes</b><small data-en="Likes">Likes</small></div>
+        <span class="flecha">→</span>
+        <span class="accion" data-en="🧟 Zombie">🧟 Zombi</span>
+      </div>
+      <div class="activador">
+        <span class="icono">➕</span>
+        <div><b data-en="New follower">Nuevo seguidor</b><small data-en="Follow">Follow</small></div>
+        <span class="flecha">→</span>
+        <span class="accion" data-en="⚡ Charged creeper">⚡ Creeper eléctrico</span>
+      </div>
+      <div class="activador apagado">
+        <span class="icono">💬</span>
+        <div><b data-en="Comment">Comentario</b><small data-en="Chat">Chat</small></div>
+        <span class="flecha">→</span>
+        <span class="accion" data-en="⚔️ Joins the arena">⚔️ Entra a la arena</span>
+      </div>
+      <div class="aviso-regalo"><b>@maria_23</b> <span data-en="sent a Rose 🌹">envió una Rosa 🌹</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ cómo funciona -->
+<section class="seccion" id="como">
+  <div class="ancho">
+    <p class="antetitulo" data-en="How it works">Cómo funciona</p>
+    <h2 data-en="Ready in 3 steps">Listo en 3 pasos</h2>
+    <ol class="pasos">
+      <li>
+        <span class="numero">1</span>
+        <h3 data-en="Install TikBosh">Instala TikBosh</h3>
+        <p data-en="Download the installer for Windows, open it and follow the steps. Then create your account with your email.">Descarga el instalador para Windows, ábrelo y sigue los pasos. Después crea tu cuenta con tu correo.</p>
+      </li>
+      <li>
+        <span class="numero">2</span>
+        <h3 data-en="Connect your LIVE">Conecta tu LIVE</h3>
+        <p data-en="Choose a game, go live on TikTok and type your username. TikBosh connects to your LIVE in seconds.">Elige un juego, sal en directo en TikTok y escribe tu usuario. TikBosh se conecta a tu LIVE en segundos.</p>
+      </li>
+      <li>
+        <span class="numero">3</span>
+        <h3 data-en="Your viewers play">Tus espectadores juegan</h3>
+        <p data-en="Each gift, like, follow or comment sets off what you chose: monsters, explosions, attacks and much more.">Cada regalo, like, follow o comentario activa lo que tú elegiste: monstruos, explosiones, ataques y mucho más.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ juegos -->
+<section class="seccion" id="juegos">
+  <div class="ancho">
+    <p class="antetitulo" data-en="Games">Juegos</p>
+    <h2 data-en="Games for your LIVE">Juegos para tu LIVE</h2>
+    <p class="intro" data-en="Each game has its own triggers. New games arrive with TikBosh updates.">Cada juego tiene sus propios activadores. Los juegos nuevos llegan con las actualizaciones de TikBosh.</p>
+
+    <div class="categorias">
+      <article class="categoria" style="--tono: 60, 255, 30">
+        <img src="img/gamesbosh.webp" alt="GamesBosh" loading="lazy">
+        <div><h3>GamesBosh</h3><p data-en="Original games, exclusive to TikBosh.">Juegos originales y exclusivos de TikBosh.</p></div>
+      </article>
+      <article class="categoria" style="--tono: 92, 230, 48">
+        <img src="img/minecraft.webp" alt="Minecraft" loading="lazy">
+        <div><h3>Minecraft</h3><p data-en="Minigames on your own Minecraft server.">Minijuegos en tu propio servidor de Minecraft.</p></div>
+      </article>
+      <article class="categoria" style="--tono: 45, 140, 255">
+        <img src="img/roblox.webp" alt="Roblox" loading="lazy">
+        <div><h3>Roblox</h3><p data-en="Roblox minigames for your LIVEs.">Minijuegos de Roblox para tus LIVES.</p><span class="titulo-juego pronto" data-en="COMING SOON">PRÓXIMAMENTE</span></div>
+      </article>
+    </div>
+
+    <div class="juegos">
+      <article class="juego">
+        <div class="juego-img"><img src="img/arenaneon.webp" alt="Arena Neón" loading="lazy">
+          <div class="titulos"><span class="titulo-juego pronto" data-en="COMING SOON">PRÓXIMAMENTE</span><span class="titulo-juego afk">AFK</span></div>
+        </div>
+        <div class="juego-texto">
+          <small>GamesBosh</small>
+          <h3>Arena Neón</h3>
+          <p data-en="Viewer battle: they comment to join the arena and use gifts to heal, fire missiles and drop bombs. Last one standing wins!">Batalla de espectadores: comentan para entrar a la arena y con regalos se curan, lanzan misiles y bombas. ¡El último en pie gana!</p>
+        </div>
+      </article>
+      <article class="juego">
+        <div class="juego-img"><img src="img/tntarena.jpg" alt="TNT Arena" loading="lazy"></div>
+        <div class="juego-texto">
+          <small>Minecraft</small>
+          <h3>TNT Arena</h3>
+          <p data-en="Survive in a world of TNT, where viewers can send TNT triggers.">Sobrevive en un mundo de TNT, donde los espectadores podrán enviar activadores de TNT.</p>
+        </div>
+      </article>
+      <article class="juego">
+        <div class="juego-img"><img src="img/survivaldeath.jpg" alt="Survival Death" loading="lazy"></div>
+        <div class="juego-texto">
+          <small>Minecraft</small>
+          <h3>Survival Death</h3>
+          <p data-en="Survive in your survival world while viewers send you zombies, creepers, wardens and more with their gifts.">Sobrevive en tu mundo survival mientras los espectadores te mandan zombis, creepers, wardens y más con sus regalos.</p>
+        </div>
+      </article>
+    </div>
+    <p class="leyenda" data-en="<b>AFK</b>: the game plays by itself and your viewers control it with comments and gifts.">
+      <b>AFK</b>: el juego se juega solo y tus espectadores lo controlan con comentarios y regalos.</p>
+  </div>
+</section>
+
+<!-- ============================================================ funciones -->
+<section class="seccion" id="funciones">
+  <div class="ancho">
+    <p class="antetitulo" data-en="Features">Funciones</p>
+    <h2 data-en="Everything you need for your LIVE">Todo lo que necesitas para tu LIVE</h2>
+    <div class="funciones">
+      <div class="funcion"><span>🎁</span><h3 data-en="Your own triggers">Activadores a tu medida</h3><p data-en="Choose which gift, how many likes, follows, shares or comments set off each thing.">Elige qué regalo, cuántos likes, follows, compartidos o comentarios activan cada cosa.</p></div>
+      <div class="funcion"><span>🔊</span><h3 data-en="Sounds">Sonidos</h3><p data-en="Give each trigger a sound: upload an audio file from your PC or paste a link.">Ponle un sonido a cada activador: sube un audio de tu PC o pega un link.</p></div>
+      <div class="funcion"><span>🧪</span><h3 data-en="Test without going live">Prueba sin estar en directo</h3><p data-en="Simulate gifts, likes and follows to see how everything works before your LIVE.">Simula regalos, likes y follows para ver cómo funciona todo antes de tu LIVE.</p></div>
+      <div class="funcion"><span>🎥</span><h3 data-en="Ready for LIVE Studio and OBS">Listo para LIVE Studio y OBS</h3><p data-en="Add the game screen with Window Capture or as a browser source.">Agrega la pantalla del juego con «Captura de ventana» o como fuente de navegador.</p></div>
+      <div class="funcion"><span>🔄</span><h3 data-en="Automatic updates">Actualizaciones automáticas</h3><p data-en="TikBosh tells you when there is a new version and installs it in one click, keeping your settings.">TikBosh te avisa cuando hay una versión nueva y la instala con un clic, sin perder tu configuración.</p></div>
+      <div class="funcion"><span>🌎</span><h3 data-en="Spanish and English">Español e inglés</h3><p data-en="Choose your language when you install it, and change it whenever you want.">Elige tu idioma al instalarla y cámbialo cuando quieras.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ instalar -->
+<section class="seccion" id="instalar">
+  <div class="ancho instalar">
+    <div>
+      <p class="antetitulo" data-en="Install">Instalar</p>
+      <h2 data-en="How to install TikBosh">Cómo instalar TikBosh</h2>
+      <ol class="lista-instalar">
+        <li data-en="Tap <b>Download for Windows</b> and wait for the file <b>TikBosh-Setup</b> to download.">Toca <b>Descargar para Windows</b> y espera que se baje el archivo <b>TikBosh-Setup</b>.</li>
+        <li data-en="Open it. If Windows shows <b>“Windows protected your PC”</b>, tap <b>More info</b> and then <b>Run anyway</b>. It shows up because TikBosh is a new app.">Ábrelo. Si Windows muestra <b>«Windows protegió su PC»</b>, toca <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Sale porque TikBosh es una app nueva.</li>
+        <li data-en="Choose your language (Spanish or English) and follow the installer steps. It does not ask for administrator permission.">Elige tu idioma (español o inglés) y sigue los pasos del instalador. No pide permiso de administrador.</li>
+        <li data-en="Open TikBosh from the icon on your desktop and create your account with your email. Confirm it with the link we send you and you are in.">Abre TikBosh con el icono del escritorio y crea tu cuenta con tu correo. Confírmala con el enlace que te enviamos y listo.</li>
+      </ol>
+      <a class="boton boton-grande js-descargar" href="#instalar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+        <span><b class="js-descargar-texto" data-en="Download for Windows">Descargar para Windows</b><small class="js-descargar-detalle" data-en="Free · Windows 10 and 11">Gratis · Windows 10 y 11</small></span>
+      </a>
+    </div>
+    <aside class="requisitos">
+      <h3 data-en="What you need">Qué necesitas</h3>
+      <ul>
+        <li data-en="A PC with <b>Windows 10 or 11</b> (64-bit).">Un PC con <b>Windows 10 u 11</b> (64 bits).</li>
+        <li data-en="An internet connection.">Conexión a internet.</li>
+        <li data-en="A <b>TikTok</b> account that can go <b>LIVE</b>.">Una cuenta de <b>TikTok</b> que pueda hacer <b>LIVE</b>.</li>
+        <li data-en="An email address for your TikBosh account.">Un correo para tu cuenta de TikBosh.</li>
+        <li data-en="For the Minecraft games: <b>Minecraft: Java Edition</b>.">Para los juegos de Minecraft: <b>Minecraft: Java Edition</b>.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ preguntas -->
+<section class="seccion" id="preguntas">
+  <div class="ancho angosto">
+    <p class="antetitulo" data-en="FAQ">Preguntas</p>
+    <h2 data-en="Frequently asked questions">Preguntas frecuentes</h2>
+    <details>
+      <summary data-en="Is TikBosh free?">¿TikBosh es gratis?</summary>
+      <p data-en="Downloading and installing TikBosh is free. Some games are played for free with just your account; others need a plan, which you choose inside the app.">Descargar e instalar TikBosh es gratis. Algunos juegos se juegan gratis solo con tu cuenta; otros necesitan un plan, que eliges dentro de la app.</p>
+    </details>
+    <details>
+      <summary data-en="Windows says “Windows protected your PC”. Is it safe?">Windows dice «Windows protegió su PC». ¿Es seguro?</summary>
+      <p data-en="Yes. Windows shows that notice for new apps that it does not know yet. Tap <b>More info</b> and then <b>Run anyway</b>. Download TikBosh only from this page.">Sí. Windows muestra ese aviso con las apps nuevas que todavía no conoce. Toca <b>Más información</b> y después <b>Ejecutar de todas formas</b>. Descarga TikBosh solo desde esta página.</p>
+    </details>
+    <details>
+      <summary data-en="Do I need to be live to use it?">¿Tengo que estar en directo para usarlo?</summary>
+      <p data-en="To connect your LIVE, yes. But you can test everything without going live with the simulator: it sends fake gifts, likes and follows.">Para conectar tu LIVE, sí. Pero puedes probar todo sin estar en directo con el simulador: manda regalos, likes y follows de prueba.</p>
+    </details>
+    <details>
+      <summary data-en="How do I show the game on my LIVE?">¿Cómo muestro el juego en mi LIVE?</summary>
+      <p data-en="In <b>TikTok LIVE Studio</b> or <b>OBS</b>, add the game screen with “Window Capture”, or as a browser source with the link that TikBosh gives you.">En <b>TikTok LIVE Studio</b> u <b>OBS</b>, agrega la pantalla del juego con «Captura de ventana», o como fuente de navegador con el enlace que te da TikBosh.</p>
+    </details>
+    <details>
+      <summary data-en="What do I need for the Minecraft games?">¿Qué necesito para los juegos de Minecraft?</summary>
+      <p data-en="<b>Minecraft: Java Edition</b> and a Minecraft server on your PC. TikBosh connects to it and controls it during your LIVE. For Survival Death, TikBosh creates its own server by itself.">
+        <b>Minecraft: Java Edition</b> y un servidor de Minecraft en tu PC. TikBosh se conecta a él y lo controla durante tu LIVE. Para Survival Death, TikBosh crea su propio servidor solo.</p>
+    </details>
+    <details>
+      <summary data-en="Can I use my account on more than one PC?">¿Puedo usar mi cuenta en más de un PC?</summary>
+      <p data-en="Your account works on one PC, with one session at a time.">Tu cuenta funciona en un solo PC y con una sesión a la vez.</p>
+    </details>
+    <details>
+      <summary data-en="How do I update it?">¿Cómo se actualiza?</summary>
+      <p data-en="By itself: TikBosh tells you when there is a new version and installs it with one click. Your triggers, sounds and settings are kept.">Sola: TikBosh te avisa cuando hay una versión nueva y la instala con un clic. Tus activadores, sonidos y configuración se conservan.</p>
+    </details>
+    <details>
+      <summary data-en="How do I uninstall it?">¿Cómo lo desinstalo?</summary>
+      <p data-en="From Windows <b>Settings → Apps</b>, look for TikBosh and tap <b>Uninstall</b>.">Desde <b>Configuración → Aplicaciones</b> de Windows, busca TikBosh y toca <b>Desinstalar</b>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ discord -->
+<section class="seccion">
+  <div class="ancho">
+    <div class="discord">
+      <div>
+        <h2 data-en="Need help?">¿Necesitas ayuda?</h2>
+        <p data-en="Join the TikBosh Discord: we help you there with anything you need, and you hear about new games first.">Únete al Discord de TikBosh: ahí te ayudamos con lo que necesites y te enteras primero de los juegos nuevos.</p>
+      </div>
+      <a class="boton boton-discord" id="discord" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.3 4l-.5 1a15.6 15.6 0 0 0-5.6 0l-.5-1a17 17 0 0 0-4.2 1.3C1.8 9.3 1.1 13.2 1.4 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>
+        <span id="discord-texto" data-en="Discord · Very soon">Discord · Muy pronto</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ pie -->
+<footer class="pie">
+  <div class="ancho pie-dentro">
+    <a class="marca" href="#inicio"><img src="favicon.png" alt=""><span>TikBosh</span></a>
+    <p data-en="TikBosh is an independent app. It is not affiliated with, sponsored or endorsed by TikTok, Mojang, Microsoft or Roblox. All trademarks belong to their owners.">TikBosh es una app independiente. No está afiliada, patrocinada ni respaldada por TikTok, Mojang, Microsoft ni Roblox. Las marcas pertenecen a sus dueños.</p>
+    <p class="copy">© 2026 TikBosh</p>
+  </div>
+</footer>
+
+</body>
+</html>
