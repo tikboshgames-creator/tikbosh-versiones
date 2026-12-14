@@ -1,0 +1,237 @@
+/* TikBosh — página web (descargar e instalar). Mismos colores que la app: negro y verde neón. */
+:root {
+  --fondo: #040604;
+  --capa: #0a100a;
+  --capa-2: #0e170e;
+  --borde: #172417;
+  --borde-2: #213621;
+  --texto: #eafbe6;
+  --suave: #93ab8f;
+  --tenue: #5d735a;
+  --neon: #3cff1e;
+  --neon-2: #8bff66;
+  --oro: #ffd34d;
+  --azul: #62e3ff;
+  --radio: 20px;
+  --fuente: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --titulos: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0; color: var(--texto); font: 16px/1.6 var(--fuente);
+  background:
+    radial-gradient(900px 520px at 50% -120px, rgba(60, 255, 30, .16), transparent 70%),
+    var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+/* rejilla de "bloques" muy sutil, como en la app */
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(60, 255, 30, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(60, 255, 30, .05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 75%);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--neon-2); }
+b { color: var(--texto); }
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.15; margin: 0; }
+[hidden] { display: none !important; }
+.ancho { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+.angosto { width: min(820px, calc(100% - 40px)); }
+
+/* ------------------------------------------------------------------ barra */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(4, 6, 4, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borde);
+}
+.barra-dentro { display: flex; align-items: center; gap: 20px; height: 64px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); font: 700 20px var(--titulos); }
+.marca img { width: 34px; height: 34px; border-radius: 9px; }
+.menu { display: flex; gap: 6px; margin-left: 18px; }
+.menu a { color: var(--suave); text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.menu a:hover { color: var(--texto); background: var(--capa-2); }
+.barra-der { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.idioma {
+  display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 11px;
+  border: 1px solid var(--borde-2); background: var(--capa); color: var(--texto); font: 700 14px var(--fuente); cursor: pointer;
+}
+.idioma:hover { border-color: rgba(60, 255, 30, .5); }
+.idioma svg { width: 18px; height: 18px; fill: none; stroke: var(--neon-2); stroke-width: 1.7; }
+
+/* ------------------------------------------------------------------ botones */
+.boton {
+  display: inline-flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer;
+  color: #041600; background: var(--neon); border-radius: 14px; font-weight: 700;
+  box-shadow: 0 0 28px -6px rgba(60, 255, 30, .75), inset 0 -3px 0 rgba(0, 0, 0, .18);
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.boton:hover { transform: translateY(-2px); box-shadow: 0 0 40px -4px rgba(60, 255, 30, .9), inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.boton b { color: inherit; }
+.boton-chico { padding: 9px 16px; font-size: 15px; }
+.boton-grande { padding: 15px 26px 15px 22px; }
+.boton-grande svg { width: 30px; height: 30px; fill: currentColor; flex: none; }
+.boton-grande span { display: grid; line-height: 1.25; text-align: left; }
+.boton-grande b { font: 700 19px var(--titulos); }
+.boton-grande small { font-size: 13px; font-weight: 600; opacity: .72; }
+.boton.no-listo { background: var(--capa-2); color: var(--suave); box-shadow: none; border: 1px solid var(--borde-2); cursor: default; }
+.boton.no-listo:hover { transform: none; }
+
+/* ------------------------------------------------------------------ portada */
+.portada { padding: 56px 0 72px; }
+.portada-dentro { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.logo { width: min(440px, 100%); height: auto; margin: 0 0 18px -8px; filter: drop-shadow(0 18px 40px rgba(60, 255, 30, .22)); }
+h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: -.5px; }
+h1 span { color: var(--neon); text-shadow: 0 0 30px rgba(60, 255, 30, .45); }
+.bajada { color: var(--suave); font-size: 18px; max-width: 540px; margin: 18px 0 28px; }
+.descarga { display: grid; gap: 12px; justify-items: start; }
+.nota-movil { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 211, 77, .35); background: rgba(255, 211, 77, .07); color: var(--oro); font-size: 14px; max-width: 440px; }
+
+/* maqueta de los activadores */
+.maqueta {
+  position: relative; padding: 18px; border-radius: 24px;
+  background: linear-gradient(180deg, rgba(17, 28, 17, .95), rgba(8, 13, 8, .97));
+  border: 1px solid var(--borde-2);
+  box-shadow: 0 50px 100px -50px #000, 0 0 100px -50px rgba(60, 255, 30, .6);
+  transform: rotate(1.2deg);
+}
+.maqueta-cabeza { display: flex; align-items: center; gap: 7px; margin: 0 4px 14px; }
+.maqueta-cabeza .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--borde-2); }
+.maqueta-cabeza b { margin-left: 8px; font: 700 15px var(--titulos); }
+.en-vivo { margin-left: auto; font-size: 12px; font-weight: 800; color: #fff; background: #ff2d55; padding: 3px 9px; border-radius: 99px; letter-spacing: .5px; }
+.activador {
+  display: grid; grid-template-columns: 44px 1fr auto auto; align-items: center; gap: 12px;
+  padding: 11px 12px; margin-top: 8px; border-radius: 14px; background: #060a06; border: 1px solid var(--borde);
+}
+.activador .icono { width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: var(--capa-2); }
+.activador b { display: block; font-size: 15px; }
+.activador small { color: var(--tenue); font-size: 12.5px; }
+.activador .flecha { color: var(--tenue); }
+.activador .accion { font-size: 13.5px; font-weight: 700; color: var(--neon-2); background: rgba(60, 255, 30, .08); border: 1px solid rgba(60, 255, 30, .25); padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+.activador.apagado { opacity: .6; }
+.aviso-regalo {
+  position: absolute; left: -26px; bottom: -22px; padding: 10px 16px; border-radius: 14px; font-size: 14px;
+  background: #0d160d; border: 1px solid rgba(60, 255, 30, .45); box-shadow: 0 20px 40px -20px #000, 0 0 30px -10px rgba(60, 255, 30, .6);
+  color: var(--suave); transform: rotate(-2.5deg); animation: flota 4s ease-in-out infinite;
+}
+@keyframes flota { 50% { translate: 0 -6px; } }
+
+/* ------------------------------------------------------------------ secciones */
+.seccion { padding: 72px 0; }
+.antetitulo { margin: 0 0 8px; color: var(--neon); font-weight: 800; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.intro { color: var(--suave); margin: 10px 0 0; max-width: 640px; }
+
+.pasos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pasos li, .funcion, .requisitos, details {
+  background: linear-gradient(180deg, var(--capa-2), var(--capa)); border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.pasos li { padding: 24px; }
+.numero { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font: 800 20px var(--titulos); color: #041600; background: var(--neon); box-shadow: 0 0 24px -6px rgba(60, 255, 30, .8); margin-bottom: 16px; }
+.pasos h3, .funcion h3 { font-size: 20px; margin-bottom: 6px; }
+.pasos p, .funcion p { color: var(--suave); margin: 0; }
+
+/* juegos */
+.categorias { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; margin-top: 30px; }
+.categoria {
+  position: relative; overflow: hidden; border-radius: var(--radio); min-height: 190px; display: flex; align-items: flex-end;
+  border: 1px solid rgba(var(--tono), .3); box-shadow: 0 0 50px -30px rgba(var(--tono), .9);
+}
+.categoria img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.categoria > div { position: relative; width: 100%; padding: 60px 20px 18px; background: linear-gradient(180deg, transparent, rgba(2, 4, 2, .92) 55%); }
+.categoria h3 { font-size: 22px; }
+.categoria p { margin: 2px 0 0; color: #c3d8bf; font-size: 14.5px; }
+.categoria .titulo-juego { position: absolute; top: 14px; right: 14px; }
+
+.juegos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.juego { overflow: hidden; border-radius: var(--radio); background: var(--capa); border: 1px solid var(--borde); transition: transform .2s, border-color .2s; }
+.juego:hover { transform: translateY(-4px); border-color: rgba(60, 255, 30, .4); }
+.juego-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.juego-img img { width: 100%; height: 100%; object-fit: cover; }
+.titulos { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.juego-texto { padding: 16px 20px 22px; }
+.juego-texto small { color: var(--neon); font-weight: 700; font-size: 12.5px; letter-spacing: .5px; text-transform: uppercase; }
+.juego-texto h3 { font-size: 22px; margin: 2px 0 6px; }
+.juego-texto p { margin: 0; color: var(--suave); font-size: 15px; }
+.leyenda { color: var(--tenue); font-size: 14px; margin: 16px 0 0; }
+/* los "títulos" de los juegos, como en la app */
+.titulo-juego { font: 800 11.5px var(--fuente); letter-spacing: .7px; padding: 4px 9px; border-radius: 8px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.titulo-juego.pronto { color: #ffe9a8; background: rgba(60, 44, 0, .75); border: 1px solid rgba(255, 211, 77, .55); }
+.titulo-juego.afk { color: #c9f6ff; background: rgba(0, 40, 52, .75); border: 1px solid rgba(98, 227, 255, .55); }
+
+/* funciones */
+.funciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.funcion { padding: 22px; }
+.funcion > span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; font-size: 22px; background: rgba(60, 255, 30, .08); border: 1px solid rgba(60, 255, 30, .2); margin-bottom: 14px; }
+
+/* instalar */
+.instalar { display: grid; grid-template-columns: 1.3fr .9fr; gap: 40px; align-items: start; }
+.lista-instalar { counter-reset: paso; list-style: none; padding: 0; margin: 26px 0 30px; display: grid; gap: 14px; }
+.lista-instalar li { counter-increment: paso; position: relative; padding: 2px 0 2px 52px; color: var(--suave); min-height: 36px; }
+.lista-instalar li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 11px; font: 800 17px var(--titulos); color: var(--neon); border: 1px solid rgba(60, 255, 30, .4); background: rgba(60, 255, 30, .07);
+}
+.requisitos { padding: 24px 26px; }
+.requisitos h3 { font-size: 20px; margin-bottom: 12px; }
+.requisitos ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.requisitos li { position: relative; padding-left: 28px; color: var(--suave); }
+.requisitos li::before { content: "✓"; position: absolute; left: 0; color: var(--neon); font-weight: 800; }
+
+/* preguntas */
+details { margin-top: 12px; padding: 0 22px; }
+details:first-of-type { margin-top: 28px; }
+summary { cursor: pointer; padding: 18px 26px 18px 0; font-weight: 700; font-size: 17px; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 24px; color: var(--neon); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 18px; color: var(--suave); }
+
+/* discord */
+.discord {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 34px 38px; border-radius: 26px;
+  background: radial-gradient(500px 200px at 0% 0%, rgba(88, 101, 242, .25), transparent 70%), linear-gradient(180deg, var(--capa-2), var(--capa));
+  border: 1px solid rgba(88, 101, 242, .35);
+}
+.discord p { color: var(--suave); margin: 8px 0 0; max-width: 600px; }
+.boton-discord { padding: 14px 22px; color: #fff; background: #5865f2; box-shadow: 0 0 30px -8px rgba(88, 101, 242, .9); white-space: nowrap; }
+.boton-discord:hover { box-shadow: 0 0 40px -6px rgba(88, 101, 242, 1); }
+.boton-discord svg { width: 24px; height: 24px; fill: currentColor; }
+.boton-discord[aria-disabled="true"] { background: #2a2f63; color: #c4c9ff; box-shadow: none; cursor: default; }
+.boton-discord[aria-disabled="true"]:hover { transform: none; }
+
+/* pie */
+.pie { border-top: 1px solid var(--borde); padding: 34px 0 40px; margin-top: 30px; }
+.pie-dentro { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.pie p { margin: 0; color: var(--tenue); font-size: 13.5px; max-width: 680px; }
+.pie .copy { color: var(--suave); }
+
+/* ------------------------------------------------------------------ celular y tablet */
+@media (max-width: 980px) {
+  .portada-dentro, .instalar { grid-template-columns: 1fr; }
+  .maqueta { max-width: 520px; margin: 10px auto 0; width: 100%; }
+  .categorias { grid-template-columns: 1fr 1fr; }
+  .categorias .categoria:first-child { grid-column: 1 / -1; }
+  .juegos, .funciones { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .menu { display: none; }
+  .portada { padding: 30px 0 60px; }
+  .pasos, .juegos, .funciones, .categorias { grid-template-columns: 1fr; }
+  .seccion { padding: 54px 0; }
+  .discord { flex-direction: column; align-items: flex-start; padding: 26px; }
+  .aviso-regalo { left: 8px; }
+  .activador { grid-template-columns: 40px 1fr auto; }
+  .activador .flecha { display: none; }
+  .boton-grande { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aviso-regalo { animation: none; }
+  .boton, .juego { transition: none; }
+}
